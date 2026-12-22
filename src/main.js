@@ -184,7 +184,7 @@ let fly = function (v, ms = 1500) {
   tween = { a: performance.now(), ms, p0: camera.position.clone(), t0: controls.target.clone(), ...v };
 };
 const viewIsle = (is) => fit([...ringPts(is), new THREE.Vector3(is.x, 15, is.z - is.core * 0.6)], 0.56, 0.24);
-const viewFlat = (is, n) => { const h = is.houses[Math.floor((n - 1) / PER)], f = M.flatPos((n - 1) % PER), up = portrait(); return up ? look(h.x + f.x * 0.45, GY + 1.5, h.z + 3, 70, 0.24, 0.34) : look(h.x + f.x * 0.4 - 5, GY + 5.4, h.z + 3, 46, 0.2, 0.36); };
+const viewFlat = (is, n) => { const h = is.houses[Math.floor((n - 1) / PER)], f = M.flatPos((n - 1) % PER), up = portrait(); return up ? look(h.x + f.x * 0.45, GY + 1.5, h.z + 3, 70, 0.24, 0.34) : look(h.x + f.x * 0.4 - 5, GY + 5.4, h.z + 3, 46 * Math.max(1, 1.75 * innerHeight / innerWidth), 0.2, 0.36); };
 
 function initScene() {
   renderer = new THREE.WebGLRenderer({ canvas: $('#c'), antialias: true, powerPreference: 'high-performance' });
