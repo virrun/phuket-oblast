@@ -84,7 +84,9 @@ def youtube(cfg, st):
         return out
     # без ключа: открытая страница канала
     h = http(f"https://www.youtube.com/@{cfg['youtube']}/shorts?hl=ru&persist_hl=1")
-    m = re.search(r'"([\d\s\u00a0.,]+(?:тыс\.|млн)?[\s\u00a0]*подписчик\w*)', h) or re.search(r'"([\d.,]+[KM]?) subscribers?', h)
+    n = r'"(\d[\d\s\u00a0\u202f.,]*(?:тыс\.?|млн|K|M)?)[\s\u00a0]*(?:подписчик(?:а|ов)?|subscribers?)'
+    # строка шапки канала: «26 подписчиков, 12 видео». Названия роликов вроде «1 подписчик-1 житель» не подходят
+    m = re.search(n + r',[\s\u00a0]*[\d.,\s\u00a0]+(?:тыс\.?|млн|K|M)?[\s\u00a0]*(?:видео|videos?)', h) or re.search(n + '"', h)
     out = {"subs": num(m.group(1))}
     likes, seen = 0, 0
     for vid in list(dict.fromkeys(re.findall(r'"/shorts/([\w-]{11})"', h)))[:40]:
@@ -279,7 +281,7 @@ def main():
             print(f"{name}: не ответил ({type(e).__name__}), оставляю {d['subs']}")
             continue
         new = r["subs"]
-        if d["subs"] >= 50 and new < d["subs"] * 0.5:
+        if d["subs"] >= 10 and new < d["subs"] * 0.7:
             print(f"{name}: {new} вместо {d['subs']} похоже на сбой, пропускаю")
             continue
         print(f"{name}: {d['subs']} -> {new}")
