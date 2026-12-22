@@ -285,7 +285,8 @@ const addr = (is, n) => ({ house: Math.floor((n - 1) / PER) + 1, floor: Math.flo
 const dmy = (s) => s.split('-').reverse().join('.');
 function openPerson(w) {
   openFlat(w.is, w.n, false, w); const dx = w.p.x - w.is.x, dz = w.p.z - w.is.z, up = portrait();
-  fly(look(w.p.x + (up ? 0 : -4), up ? -1.5 : 2, w.p.z, up ? 46 : 32, 0.42, Math.atan2(dx, Math.max(dz, 0)) * 0.5), 1100);
+  const az = Math.atan2(dx, dz), sh = up ? 0 : 4;
+  fly(look(w.p.x - Math.cos(az) * sh, up ? -1.5 : 2, w.p.z + Math.sin(az) * sh, up ? 46 : 32, 0.42, Math.atan2(dx, dz)), 1100);
 }
 function openFlat(is, n, move = true, w = null) {
   cur = { is, n, w }; const r = (is.d.nicks || {})[n], live = n <= is.d.subs, a = addr(is, n), el = $('#card');
