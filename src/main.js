@@ -126,7 +126,10 @@ function build() {
   for (const s of [1, -1]) { const q = add(new THREE.Mesh(new THREE.PlaneGeometry(14.4, 5.06), sm), false); q.position.set(0, 5.2, s * 0.53); if (s < 0) q.rotation.y = Math.PI; }
   // люди на берегу
   const wg = M.walker(), list = [];
-  for (const is of isles) for (let i = 0; i < Math.min(is.d.subs, 34); i++) list.push({ is, a: is.rnd() * 6.283, r: is.core + 0.5 + is.rnd() * 2.4, v: (is.rnd() < 0.5 ? -1 : 1) * (0.7 + is.rnd() * 0.8), o: is.rnd() * 9, n: i + 1 });
+  for (const is of isles) {
+    const nk = is.d.nicks || {}, ids = Array.from({ length: is.d.subs }, (_, i) => i + 1).sort((a, b) => (nk[b] ? 1 : 0) - (nk[a] ? 1 : 0) || a - b).slice(0, 150);
+    ids.forEach((n, i) => list.push({ is, n, a: (i * 2.39996 + is.ph) % 6.283, r: is.core + 0.5 + is.rnd() * 2.4, v: (is.rnd() < 0.5 ? -1 : 1) * (0.7 + is.rnd() * 0.8), o: is.rnd() * 9, p: new THREE.Vector3(is.x, GY, is.z) }));
+  }
   people = { list, b: inst(wg.body, new THREE.MeshLambertMaterial(), list.length, true), h: inst(wg.head, new THREE.MeshLambertMaterial({ color: '#c98a5e' }), list.length, false) };
   list.forEach((q, i) => people.b.setColorAt(i, C.set(cloth[Math.floor(q.is.rnd() * cloth.length)])));
   // лодки
@@ -205,6 +208,9 @@ function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h
 const ray = new THREE.Raycaster();
 function tap(x, y) {
   ray.setFromCamera({ x: x / innerWidth * 2 - 1, y: 1 - y / innerHeight * 2 }, camera);
+  const k = matchMedia('(pointer:coarse)').matches ? 26 : 18; let best = null, bd = k;
+  for (const q of people.list) { if (camera.position.distanceTo(q.p) > 260) continue; V.copy(q.p); V.y -= 1.5; V.project(camera); if (V.z > 1) continue; const d = Math.hypot((V.x + 1) / 2 * innerWidth - x, (1 - V.y) / 2 * innerHeight - y); if (d < bd) { bd = d; best = q; } }
+  if (best) return openPerson(best);
   winMesh.computeBoundingSphere(); const hit = ray.intersectObject(winMesh)[0];
   if (hit) { const { is, n } = pick[hit.instanceId]; return openFlat(is, n); }
   closeCard();
@@ -216,6 +222,7 @@ function tap(x, y) {
 const labels = [];
 function makeLabels() {
   const box = $('#labels'); const mk = (cls, html, x, y, z, far, near = 0) => { const e = document.createElement('div'); e.className = 'lb ' + cls; e.innerHTML = html; box.append(e); labels.push({ e, v: new THREE.Vector3(x, y, z), far, near }); return e; };
+  for (const q of people.list) { const r = (q.is.d.nicks || {})[q.n]; if (r) { mk('nick', '@' + esc(r.nick), 0, 0, 0, 240); const l = labels[labels.length - 1]; l.v = q.p; l.w8 = q; } }
   for (const is of isles) {
     const e = mk('isle', `<b>${esc(is.d.name)}</b><span>${fmt(is.d.subs)}</span>`, is.x, 0.5, is.z + is.R + 2.5, 1e6, is.R * 2.2); e.style.setProperty('--k', COLORS[is.d.id]);
     is.houses.forEach((h) => mk('house', `Дом ${h.no}<i>${h.used} из ${PER}</i>`, h.x, GY + M.H.top + 3.6, h.z, 175));
@@ -224,17 +231,17 @@ function makeLabels() {
   }
 }
 let sel; // отметка выбранной квартиры
-function mark(is, n) {
+function mark(is, n, w) {
   if (!sel) { const e = document.createElement('div'); e.className = 'lb sel'; $('#labels').append(e); sel = { e, v: new THREE.Vector3(), far: 1e6, near: 0 }; labels.unshift(sel); }
   if (!is) { sel.far = 0; return; }
-  const h = is.houses[Math.floor((n - 1) / PER)], f = M.flatPos((n - 1) % PER), r = (is.d.nicks || {})[n]; sel.far = 1e6; sel.w = undefined; sel.v.set(h.x + f.x, GY + f.y + 1.5, h.z + M.H.d / 2 + 0.9); sel.e.textContent = r && n <= is.d.subs ? '@' + r.nick : `Квартира ${n}`;
+  const h = is.houses[Math.floor((n - 1) / PER)], f = M.flatPos((n - 1) % PER), r = (is.d.nicks || {})[n]; sel.far = 1e6; sel.w = undefined; if (w) sel.v = w.p; else sel.v = new THREE.Vector3(h.x + f.x, GY + f.y + 1.5, h.z + M.H.d / 2 + 0.9); sel.e.textContent = r && n <= is.d.subs ? '@' + r.nick : w ? `Житель №${n}` : `Квартира ${n}`;
 }
 function drawLabels() {
   const w = innerWidth, h = innerHeight; let shown = 0;
   const taken = [];
   for (const l of labels) {
     const dist = camera.position.distanceTo(l.v); V.copy(l.v).project(camera);
-    let ok = V.z < 1 && dist < l.far && dist > l.near && Math.abs(V.x) < 1.05 && Math.abs(V.y) < 1.05 && shown < 60;
+    let ok = V.z < 1 && dist < l.far && dist > l.near && Math.abs(V.x) < 1.05 && Math.abs(V.y) < 1.05 && shown < 60 && !(l.w8 && cur && cur.w === l.w8);
     const x = (V.x + 1) / 2 * w, y = (1 - V.y) / 2 * h;
     if (ok && !l.e.classList.contains('isle')) { l.w ??= l.e.offsetWidth || 70; for (const q of taken) if (Math.abs(q[0] - x) < (q[2] + l.w) / 2 && Math.abs(q[1] - y) < 26) { ok = false; break; } }
     if (ok) { taken.push([x, y, l.w || 100]); shown++; l.e.style.transform = `translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; }
@@ -249,7 +256,7 @@ function step(now) {
   controls.update();
   if (!calm || first) {
     sea.material.uniforms.t.value = t;
-    people.list.forEach((q, i) => { q.a += q.v * dt / q.r; const x = q.is.x + Math.cos(q.a) * q.r, z = q.is.z + Math.sin(q.a) * q.r, y = GY + Math.abs(Math.sin(t * 5 + q.o)) * 0.16; const m = mat(x, y, z, -q.a); people.b.setMatrixAt(i, m); people.h.setMatrixAt(i, m); });
+    people.list.forEach((q, i) => { const stop = cur && cur.w === q; if (!stop) q.a += q.v * dt / q.r; const x = q.is.x + Math.cos(q.a) * q.r, z = q.is.z + Math.sin(q.a) * q.r, y = GY + Math.abs(Math.sin(t * 5 + q.o)) * (stop ? 0.5 : 0.16); q.p.set(x, y + 2.5, z); const m = mat(x, y, z, -q.a, stop ? 1.35 : 1); people.b.setMatrixAt(i, m); people.h.setMatrixAt(i, m); });
     people.b.instanceMatrix.needsUpdate = people.h.instanceMatrix.needsUpdate = true;
     for (const b of boats) { b.a += b.v * dt / b.r * 2.2; b.m.position.set(Math.cos(b.a) * b.r, 0.05 + Math.sin(t * 1.4 + b.r) * 0.12, Math.sin(b.a) * b.r); b.m.rotation.set(0, -b.a - Math.PI / 2 * Math.sign(b.v), Math.sin(t + b.r) * 0.03); }
   }
@@ -276,17 +283,21 @@ function drawUI() {
 let cur;
 const addr = (is, n) => ({ house: Math.floor((n - 1) / PER) + 1, floor: Math.floor(((n - 1) % PER) / 4) + 1 });
 const dmy = (s) => s.split('-').reverse().join('.');
-function openFlat(is, n, move = true) {
-  cur = { is, n }; const r = (is.d.nicks || {})[n], live = n <= is.d.subs, a = addr(is, n), el = $('#card');
+function openPerson(w) {
+  openFlat(w.is, w.n, false, w); const dx = w.p.x - w.is.x, dz = w.p.z - w.is.z, up = portrait();
+  fly(look(w.p.x + (up ? 0 : -4), up ? -1.5 : 2, w.p.z, up ? 46 : 32, 0.42, Math.atan2(dx, Math.max(dz, 0)) * 0.5), 1100);
+}
+function openFlat(is, n, move = true, w = null) {
+  cur = { is, n, w }; const r = (is.d.nicks || {})[n], live = n <= is.d.subs, a = addr(is, n), el = $('#card');
   el.className = 'pan ' + (live ? 'live' : 'free');
   $('#cd').innerHTML = `<p class="hd">${live ? `Прописка №${n}` : 'Свободная квартира'}</p>
     <h2${r && r.nick.length > 12 ? ' class="lg"' : ''}>${live ? (r ? '@' + esc(r.nick) : `Житель №${n}`) : `Квартира ${n}`}</h2>
     <p>${esc(is.d.name)}, дом ${a.house}, квартира ${n}, этаж ${a.floor}</p>
     ${r ? `<p class="dt">Дата заселения: ${dmy(r.date)}</p>` : `<p class="dt">${live ? 'Ник пока не вписан. Если это ты, напиши комментарий под последним роликом.' : n === is.d.subs + 1 ? 'Следующий подписчик въедет сюда.' : `До тебя в очереди ${n - is.d.subs - 1}.`}</p>`}
     ${live ? `<div class="stamp"><b>Прописан</b><span>дом ${a.house}</span></div>` : ''}`;
-  $('#cb').innerHTML = live ? '<button class="main" id="sv">Картинка для сторис</button>' : is.d.url ? `<a class="main" href="${esc(is.d.url)}" target="_blank" rel="noopener">Подписаться и въехать</a>` : '';
-  if (live) $('#sv').onclick = story;
-  document.body.classList.add('carded'); mark(is, n); if (move) fly(viewFlat(is, n)); history.replaceState(0, '', `#${is.d.id}-${n}`);
+  $('#cb').innerHTML = live ? `<button class="main" id="sv">Картинка для сторис</button>${w ? '<button class="sec" id="hm">Показать квартиру</button>' : ''}` : is.d.url ? `<a class="main" href="${esc(is.d.url)}" target="_blank" rel="noopener">Подписаться и въехать</a>` : '';
+  if (live) $('#sv').onclick = story; if (w) $('#hm').onclick = () => openFlat(is, n);
+  document.body.classList.add('carded'); mark(is, n, w); if (move) fly(viewFlat(is, n)); history.replaceState(0, '', `#${is.d.id}-${n}`);
 }
 function closeCard() { if (!document.body.classList.contains('carded')) return; document.body.classList.remove('carded'); mark(); cur = null; history.replaceState(0, '', location.pathname + location.search); }
 
@@ -350,6 +361,6 @@ async function main() {
   addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCard(); });
   requestAnimationFrame(loop);
   const m = location.hash.match(/^#([a-z]+)-(\d+)$/); if (FILM) film(); else if (m && byId[m[1]] && +m[2] >= 1 && +m[2] <= byId[m[1]].built * PER) openFlat(byId[m[1]], +m[2]);
-  window.__ob = { isles, camera, controls, stop() { running = false; }, step, fly, viewIsle, viewFlat, home, openFlat };
+  window.__ob = { people, openPerson, tap, isles, camera, controls, stop() { running = false; }, step, fly, viewIsle, viewFlat, home, openFlat };
 }
 main();
