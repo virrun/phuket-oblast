@@ -1,0 +1,49 @@
+name: Обновить жителей
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+    - cron: "52 12 * * *" # 19:52 на Пхукете, сводка в канал
+  workflow_dispatch:
+    inputs:
+      instagram: {description: "Подписчиков в Инстаграме", required: false}
+      tiktok: {description: "Подписчиков в ТикТоке", required: false}
+      youtube: {description: "Подписчиков на Ютубе", required: false}
+      telegram: {description: "Подписчиков в Телеграме", required: false}
+      villas: {description: "Вилл всего, например: инста 3, тикток 1", required: false}
+      palms: {description: "Пальм всего, например: тикток 12", required: false}
+      add: {description: "Вписать ник, например: тикток vasya, инста petya", required: false}
+      del: {description: "Убрать ник, например: инста petya", required: false}
+      report: {description: "Отправить сводку в канал", type: boolean, default: false}
+permissions:
+  contents: write
+concurrency:
+  group: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Посчитать жителей
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          SET_INSTAGRAM: ${{ inputs.instagram }}
+          SET_TIKTOK: ${{ inputs.tiktok }}
+          SET_YOUTUBE: ${{ inputs.youtube }}
+          SET_TELEGRAM: ${{ inputs.telegram }}
+          SET_VILLAS: ${{ inputs.villas }}
+          SET_PALMS: ${{ inputs.palms }}
+          ADD_NICK: ${{ inputs.add }}
+          DEL_NICK: ${{ inputs.del }}
+          REPORT: ${{ (github.event.schedule == '52 12 * * *' || inputs.report) && '1' || '' }}
+        run: python3 tools/update.py
+      - name: Сохранить
+        run: |
+          git config user.name "Паспортный стол"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -qm "Жители: обновление"
+          git pull -q --rebase && git push -q
