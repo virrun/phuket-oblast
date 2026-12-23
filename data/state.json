@@ -1,6 +1,6 @@
 {
  "start": "2026-12-21",
- "updated": "2026-12-23T09:47:29Z",
+ "updated": "2026-12-23T16:44:37Z",
  "districts": [
   {
    "id": "tiktok",
@@ -223,7 +223,7 @@
    "name": "Инстаград",
    "net": "Инстаграм",
    "url": "https://www.instagram.com/nash.ostrov/",
-   "subs": 2,
+   "subs": 3,
    "prev": 2,
    "villas": 0,
    "palms": 0,
@@ -235,6 +235,10 @@
     "2": {
      "nick": "_magomedov.m0",
      "date": "2026-12-22"
+    },
+    "3": {
+     "nick": "temk_vlg",
+     "date": "2026-12-23"
     }
    }
   },
