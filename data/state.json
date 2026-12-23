@@ -1,6 +1,6 @@
 {
  "start": "2026-12-21",
- "updated": "2026-12-23T16:44:37Z",
+ "updated": "2026-12-23T16:45:54Z",
  "districts": [
   {
    "id": "tiktok",
@@ -10,7 +10,7 @@
    "subs": 42,
    "prev": 41,
    "villas": 0,
-   "palms": 0,
+   "palms": 1,
    "nicks": {
     "1": {
      "nick": "joke_anecdote",
@@ -187,10 +187,10 @@
    "name": "Ютубинск",
    "net": "Ютуб",
    "url": "https://www.youtube.com/@lifeaflip",
-   "subs": 31,
+   "subs": 34,
    "prev": 16,
-   "villas": 2,
-   "palms": 7,
+   "villas": 3,
+   "palms": 8,
    "nicks": {
     "1": {
      "nick": "nastasiamuraviova",
@@ -215,6 +215,10 @@
     "6": {
      "nick": "ТимофейКонстантинов-п3к",
      "date": "2026-12-22"
+    },
+    "7": {
+     "nick": "БейбиКрис",
+     "date": "2026-12-23"
     }
    }
   },
@@ -225,7 +229,7 @@
    "url": "https://www.instagram.com/nash.ostrov/",
    "subs": 3,
    "prev": 2,
-   "villas": 0,
+   "villas": 1,
    "palms": 0,
    "nicks": {
     "1": {
