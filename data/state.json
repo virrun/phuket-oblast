@@ -1,6 +1,6 @@
 {
  "start": "2026-12-21",
- "updated": "2026-12-23T16:48:07Z",
+ "updated": "2026-12-23T17:10:09Z",
  "districts": [
   {
    "id": "tiktok",
@@ -8,7 +8,7 @@
    "net": "ТикТок",
    "url": "https://www.tiktok.com/@temk_",
    "subs": 42,
-   "prev": 41,
+   "prev": 42,
    "villas": 0,
    "palms": 1,
    "nicks": {
@@ -188,7 +188,7 @@
    "net": "Ютуб",
    "url": "https://www.youtube.com/@lifeaflip",
    "subs": 34,
-   "prev": 16,
+   "prev": 34,
    "villas": 3,
    "palms": 8,
    "nicks": {
@@ -228,7 +228,7 @@
    "net": "Инстаграм",
    "url": "https://www.instagram.com/nash.ostrov/",
    "subs": 3,
-   "prev": 2,
+   "prev": 3,
    "villas": 1,
    "palms": 0,
    "nicks": {
@@ -252,7 +252,7 @@
    "net": "Телеграм",
    "url": "https://t.me/phuketoblast",
    "subs": 1,
-   "prev": 0,
+   "prev": 1,
    "villas": 0,
    "palms": 0,
    "nicks": {}
