@@ -1,13 +1,13 @@
 {
  "start": "2026-12-21",
- "updated": "2026-12-24T19:17:16Z",
+ "updated": "2026-12-24T21:55:12Z",
  "districts": [
   {
    "id": "tiktok",
    "name": "Тиктокино",
    "net": "ТикТок",
    "url": "https://www.tiktok.com/@temk_",
-   "subs": 43,
+   "subs": 45,
    "prev": 43,
    "villas": 0,
    "palms": 1,
