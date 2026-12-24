@@ -1,6 +1,6 @@
 {
  "start": "2026-12-21",
- "updated": "2026-12-24T17:01:31Z",
+ "updated": "2026-12-24T19:17:16Z",
  "districts": [
   {
    "id": "tiktok",
@@ -8,7 +8,7 @@
    "net": "ТикТок",
    "url": "https://www.tiktok.com/@temk_",
    "subs": 43,
-   "prev": 42,
+   "prev": 43,
    "villas": 0,
    "palms": 1,
    "nicks": {
@@ -191,8 +191,8 @@
    "name": "Ютубинск",
    "net": "Ютуб",
    "url": "https://www.youtube.com/@lifeaflip",
-   "subs": 63,
-   "prev": 34,
+   "subs": 66,
+   "prev": 63,
    "villas": 7,
    "palms": 31,
    "nicks": {
