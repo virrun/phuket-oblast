@@ -1,6 +1,6 @@
 {
  "start": "2026-12-21",
- "updated": "2026-12-24T16:46:09Z",
+ "updated": "2026-12-24T17:01:31Z",
  "districts": [
   {
    "id": "tiktok",
@@ -190,7 +190,7 @@
    "subs": 63,
    "prev": 34,
    "villas": 7,
-   "palms": 18,
+   "palms": 31,
    "nicks": {
     "1": {
      "nick": "nastasiamuraviova",
@@ -254,6 +254,54 @@
     },
     "16": {
      "nick": "ЕгорГордополов-щ3в",
+     "date": "2026-12-24"
+    },
+    "17": {
+     "nick": "AidanekAidanek-d4n",
+     "date": "2026-12-24"
+    },
+    "18": {
+     "nick": "abobuss-3",
+     "date": "2026-12-24"
+    },
+    "19": {
+     "nick": "michael-y3m4m",
+     "date": "2026-12-24"
+    },
+    "20": {
+     "nick": "MrGotblozi123",
+     "date": "2026-12-24"
+    },
+    "21": {
+     "nick": "AitpaiMatiev",
+     "date": "2026-12-24"
+    },
+    "22": {
+     "nick": "Daniel-t8j9v",
+     "date": "2026-12-24"
+    },
+    "23": {
+     "nick": "Машинка150к",
+     "date": "2026-12-24"
+    },
+    "24": {
+     "nick": "Ratmlr__2021",
+     "date": "2026-12-24"
+    },
+    "25": {
+     "nick": "igorekPts",
+     "date": "2026-12-24"
+    },
+    "26": {
+     "nick": "Davidos25-nkn",
+     "date": "2026-12-24"
+    },
+    "27": {
+     "nick": "Yamate_Kudasai81",
+     "date": "2026-12-24"
+    },
+    "28": {
+     "nick": "Klim-j4z",
      "date": "2026-12-24"
     }
    }
