@@ -1,0 +1,11 @@
+node_modules/
+*.mp4
+*.jpg
+*.png
+*.log*
+mix.wav
+tracks.json
+l.txt
+asr/
+package-lock.json
+__pycache__/
