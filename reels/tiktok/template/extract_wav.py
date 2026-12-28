@@ -7,7 +7,7 @@ except Exception:
 def find(o):
     if isinstance(o, dict):
         for k, v in o.items():
-            if isinstance(v, str) and len(v) > 1000: return v
+            if isinstance(v, str) and len(v) > 1000 and v.lstrip()[0] not in '{[': return v
             r = find(v)
             if r: return r
     if isinstance(o, list):
