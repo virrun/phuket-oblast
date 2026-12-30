@@ -1,6 +1,6 @@
 {
  "start": "2026-12-21",
- "updated": "2026-12-29T18:42:39Z",
+ "updated": "2026-12-30T19:56:59Z",
  "districts": [
   {
    "id": "tiktok",
@@ -199,9 +199,9 @@
    "name": "Ютубинск",
    "net": "Ютуб",
    "url": "https://www.youtube.com/@lifeaflip",
-   "subs": 103,
-   "prev": 99,
-   "villas": 15,
+   "subs": 108,
+   "prev": 103,
+   "villas": 17,
    "palms": 96,
    "nicks": {
     "1": {
