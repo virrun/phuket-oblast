@@ -1,6 +1,6 @@
 {
  "start": "2026-12-21",
- "updated": "2027-01-02T15:42:50Z",
+ "updated": "2027-01-02T18:46:55Z",
  "districts": [
   {
    "id": "tiktok",
@@ -200,8 +200,8 @@
    "net": "Ютуб",
    "url": "https://www.youtube.com/@lifeaflip",
    "subs": 117,
-   "prev": 113,
-   "villas": 25,
+   "prev": 117,
+   "villas": 26,
    "palms": 143,
    "nicks": {
     "1": {
